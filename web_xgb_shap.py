@@ -809,6 +809,7 @@ div.stDownloadButton > button:hover {
                 os.path.dirname(os.path.abspath(__file__)),
                 "cohorts.png"
             )
+            # 固定左右栏比例：左侧地图 1，右侧文字 1.3；随页面宽度同比例调整
             validation_map_col, validation_text_col = st.columns(
                 [1, 1.3], gap="large", vertical_alignment="center"
             )
@@ -817,7 +818,7 @@ div.stDownloadButton > button:hover {
                 if os.path.exists(cohorts_map_path):
                     st.image(
                         cohorts_map_path,
-                        width=600
+                        use_column_width=True
                     )
                 else:
                     st.warning("Image file not found: cohorts.png")
