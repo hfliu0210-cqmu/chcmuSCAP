@@ -764,7 +764,7 @@ div.stDownloadButton > button:hover {
                 if os.path.exists(definition_image_path):
                     st.image(
                         definition_image_path,
-                        use_container_width=True
+                        width=440
                     )
                 else:
                     st.warning("Image file not found: definition.png")
@@ -816,7 +816,7 @@ div.stDownloadButton > button:hover {
                 if os.path.exists(cohorts_map_path):
                     st.image(
                         cohorts_map_path,
-                        use_container_width=True
+                        width=600
                     )
                 else:
                     st.warning("Image file not found: cohorts.png")
