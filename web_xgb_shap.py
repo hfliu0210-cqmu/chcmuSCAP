@@ -377,7 +377,7 @@ def main():
     with top_col1:
         if os.path.exists("unit.png"):
             logo_img = Image.open("unit.png")
-            st.image(logo_img, use_column_width=True)
+            st.image(logo_img, use_container_width=True)
         else:
             st.text("请将unit.png放入程序同文件夹")
     with top_col2:
@@ -397,7 +397,7 @@ def main():
             train_df = pd.read_excel(train_upload)
             train_df.columns = [str(col).strip() for col in train_df.columns]
             st.subheader("原始SCAP训练数据预览")
-            st.dataframe(train_df.head(8), use_column_width=True)
+            st.dataframe(train_df.head(8), use_container_width=True)
             if st.button("一键训练并固化SCAP预测模型（仅执行一次）", type="primary"):
                 infer_tool.train_and_save_model(train_df)
                 st.rerun()
@@ -433,7 +433,7 @@ def main():
             )
             with definition_image_col:
                 if os.path.exists(definition_image_path):
-                    st.image(definition_image_path, use_column_width=True)
+                    st.image(definition_image_path, use_container_width=True)
                 else:
                     st.warning("Image file not found: definition.png")
             with definition_text_col:
@@ -479,7 +479,7 @@ def main():
             )
             with validation_map_col:
                 if os.path.exists(cohorts_map_path):
-                    st.image(cohorts_map_path, use_column_width=True)
+                    st.image(cohorts_map_path, use_container_width=True)
                 else:
                     st.warning("Image file not found: cohorts.png")
             with validation_text_col:
@@ -628,7 +628,7 @@ def main():
                 st.image(
                     img,
                     caption="SCAP-Predicted SHAP Force Plot",
-                    use_column_width=True,
+                    use_container_width=True,
                 )
                 buf = BytesIO()
                 img.save(buf, format="png")
