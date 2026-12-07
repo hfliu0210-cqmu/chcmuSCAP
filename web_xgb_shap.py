@@ -750,22 +750,24 @@ div.stDownloadButton > button:hover {
     ])
 
     with tab_definition:
-        # Match the developer-profile layout: image on the left, explanatory text on the right.
         with st.container(border=True):
             definition_image_path = os.path.join(
                 os.path.dirname(os.path.abspath(__file__)),
                 "definition.png"
             )
-            # 固定左右栏比例：左侧图片 1.15，右侧文字 2；随页面宽度同比例调整
+
+            # 固定左右栏比例：图片1.15，文字2
             definition_image_col, definition_text_col = st.columns(
-                [1.15, 2], gap="large", vertical_alignment="center"
+                [1.15, 2],
+                gap="large",
+                vertical_alignment="center"
             )
 
             with definition_image_col:
                 if os.path.exists(definition_image_path):
                     st.image(
                         definition_image_path,
-                        use_column_width=True
+                        use_container_width=True
                     )
                 else:
                     st.warning("Image file not found: definition.png")
@@ -787,7 +789,6 @@ div.stDownloadButton > button:hover {
                     """
                 )
 
-
     with tab_development:
         st.markdown(
             """
@@ -803,22 +804,24 @@ div.stDownloadButton > button:hover {
         )
 
     with tab_validation:
-        # Match the developer-profile layout: map on the left, explanatory text on the right.
         with st.container(border=True):
             cohorts_map_path = os.path.join(
                 os.path.dirname(os.path.abspath(__file__)),
                 "cohorts.png"
             )
-            # 固定左右栏比例：左侧地图 1，右侧文字 1.3；随页面宽度同比例调整
+
+            # 固定左右栏比例：地图1，文字1.3
             validation_map_col, validation_text_col = st.columns(
-                [1, 1.3], gap="large", vertical_alignment="center"
+                [1, 1.3],
+                gap="large",
+                vertical_alignment="center"
             )
 
             with validation_map_col:
                 if os.path.exists(cohorts_map_path):
                     st.image(
                         cohorts_map_path,
-                        use_column_width=True
+                        use_container_width=True
                     )
                 else:
                     st.warning("Image file not found: cohorts.png")
@@ -839,7 +842,6 @@ div.stDownloadButton > button:hover {
                     - **People's Hospital of Shapingba District:** n = 100
                     """
                 )
-
 
     with tab_developers:
         developers = [
