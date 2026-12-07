@@ -760,12 +760,12 @@ div.stDownloadButton > button:hover {
                 [1.15, 2], gap="large", vertical_alignment="center"
             )
 
-            with definition_image_col:
-                if os.path.exists(definition_image_path):
-                    st.image(
-                        definition_image_path,
-                        width=440
-                    )
+           with definition_image_col:
+    if os.path.exists(definition_image_path):
+        st.image(
+            definition_image_path,
+            use_container_width=True
+        )
                 else:
                     st.warning("Image file not found: definition.png")
 
