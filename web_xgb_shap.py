@@ -756,6 +756,7 @@ div.stDownloadButton > button:hover {
                 os.path.dirname(os.path.abspath(__file__)),
                 "definition.png"
             )
+            # 固定左右栏比例：左侧图片 1.15，右侧文字 2；随页面宽度同比例调整
             definition_image_col, definition_text_col = st.columns(
                 [1.15, 2], gap="large", vertical_alignment="center"
             )
@@ -764,7 +765,7 @@ div.stDownloadButton > button:hover {
                 if os.path.exists(definition_image_path):
                     st.image(
                         definition_image_path,
-                        width=440
+                        use_column_width=True
                     )
                 else:
                     st.warning("Image file not found: definition.png")
