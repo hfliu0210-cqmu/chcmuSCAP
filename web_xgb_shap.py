@@ -814,8 +814,7 @@ div.stDownloadButton > button:hover {
             with validation_map_col:
                 if os.path.exists(cohorts_map_path):
                     st.image(
-                        cohorts_map_path,
-                        width=600
+                        cohorts_map_path
                     )
                 else:
                     st.warning("Image file not found: cohorts.png")
